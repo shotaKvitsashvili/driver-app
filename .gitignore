@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# local notes, not part of the submission
+HANDOFF.md
+DEMO-SCRIPT.md
+.playwright-mcp/
+.claude/

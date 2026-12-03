@@ -1,0 +1,115 @@
+{
+  "driver": { "id": "drv-014", "name": "Test Driver" },
+  "dispatch": { "name": "Dispatch desk", "phone": "+49 30 5550 0142" },
+  "assignments": [
+    {
+      "id": "asg-1042",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "day": 0, "time": "05:20", "place": "Central Bus Station, Bay 4" },
+      "end": { "day": 0, "time": "06:10", "place": "Northfield Plant, Gate 2" },
+      "passengers": 42,
+      "itinerary": [
+        { "time": "05:20", "stop": "Central Bus Station" },
+        { "time": "05:35", "stop": "Market Square" },
+        { "time": "06:10", "stop": "Northfield Plant" }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "asg-1043",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "day": 0, "time": "14:30", "place": "Northfield Plant, Gate 2" },
+      "end": { "day": 0, "time": "15:20", "place": "Central Bus Station, Bay 4" },
+      "passengers": 38,
+      "itinerary": [
+        { "time": "14:30", "stop": "Northfield Plant" },
+        { "time": "15:05", "stop": "Market Square" },
+        { "time": "15:20", "stop": "Central Bus Station" }
+      ],
+      "status": "not_started",
+      "notes": "Early shift ends 14:15. Wait for stragglers until 14:35 at the latest."
+    },
+    {
+      "id": "asg-1050",
+      "type": "transfer",
+      "client": "Alpine Trails Tours",
+      "bus": { "plate": "KLM-482", "seats": 53 },
+      "start": { "day": 0, "time": "18:40", "place": "City Airport, Coach Park C" },
+      "end": { "day": 0, "time": "19:35", "place": "Grand Hotel Riverside" },
+      "passengers": 46,
+      "itinerary": [
+        { "time": "18:40", "stop": "City Airport, Coach Park C" },
+        { "time": "19:10", "stop": "Old Town Viewpoint (photo stop)" },
+        { "time": "19:35", "stop": "Grand Hotel Riverside" }
+      ],
+      "status": "not_started",
+      "notes": "Tour leader: Ms. Hartmann. Group has 46 large suitcases."
+    },
+    {
+      "id": "asg-1051",
+      "type": "shuttle",
+      "client": "Harbour Logistics Night Shift",
+      "bus": { "plate": "KLM-482", "seats": 53 },
+      "start": { "day": 0, "time": "23:15", "place": "Central Bus Station, Bay 2" },
+      "end": { "day": 1, "time": "00:50", "place": "Harbour Terminal East" },
+      "passengers": 31,
+      "itinerary": [
+        { "time": "23:15", "stop": "Central Bus Station" },
+        { "time": "23:40", "stop": "Riverside Park & Ride" },
+        { "time": "00:20", "stop": "Harbour Gate North" },
+        { "time": "00:50", "stop": "Harbour Terminal East" }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "asg-1058",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "day": 1, "time": "05:20", "place": "Central Bus Station, Bay 4" },
+      "end": { "day": 1, "time": "06:10", "place": "Northfield Plant, Gate 2" },
+      "passengers": 44,
+      "itinerary": [
+        { "time": "05:20", "stop": "Central Bus Station" },
+        { "time": "05:35", "stop": "Market Square" },
+        { "time": "06:10", "stop": "Northfield Plant" }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "asg-1061",
+      "type": "transfer",
+      "client": "Alpine Trails Tours",
+      "bus": { "plate": "KLM-482", "seats": 53 },
+      "start": { "day": 1, "time": "09:00", "place": "Grand Hotel Riverside" },
+      "end": { "day": 1, "time": "12:30", "place": "Lakeside Castle, Coach Entrance" },
+      "passengers": 46,
+      "itinerary": [
+        { "time": "09:00", "stop": "Grand Hotel Riverside" },
+        { "time": "10:15", "stop": "Mountain Pass Rest Area" },
+        { "time": "11:40", "stop": "Vineyard Estate (tasting)" },
+        { "time": "12:30", "stop": "Lakeside Castle" }
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "asg-1077",
+      "type": "transfer",
+      "client": "Meridian Conference Group",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "day": 3, "time": "07:45", "place": "Grand Hotel Riverside" },
+      "end": { "day": 3, "time": "08:30", "place": "Expo Centre, Hall 3" },
+      "passengers": 49,
+      "itinerary": [
+        { "time": "07:45", "stop": "Grand Hotel Riverside" },
+        { "time": "08:05", "stop": "Station Hotel" },
+        { "time": "08:30", "stop": "Expo Centre, Hall 3" }
+      ],
+      "status": "not_started"
+    }
+  ]
+}
