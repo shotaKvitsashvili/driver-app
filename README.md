@@ -40,7 +40,7 @@ What I added, and why:
 - **Running late.** One tap reports a delay of 5, 10, 15 or 30 minutes, instead of a phone call while driving.
 - **Navigate and call dispatch.** Opens maps to the pickup (or the drop-off once passengers are on board) and dials the dispatch desk.
 - **Updates tab.** An inbox for dispatch changes: what is waiting for review, then a history of everything the driver acknowledged, with the time and the fields that changed. The tab shows a count while something is pending.
-- **Bottom navigation.** Three tabs: Board, Updates, Menu. On iOS and Android it is the system tab bar (liquid glass on current iOS); in the browser it is a matching glass capsule.
+- **Bottom navigation.** Three tabs: Board, Updates, Menu. On iOS it is the system tab bar (liquid glass on current iOS); on Android and in the browser it is a matching floating capsule drawn by the app.
 - **Dispatcher simulator.** In Menu → Dispatcher simulator. Four scenarios: retime a job, swap the bus, add a job, cancel a job. Plus a reset for the demo data.
 - **Pull to refresh.** On the Board and Updates tabs. There is no server, so it only shows the spinner; it marks where the "anything new from dispatch?" request goes (`src/lib/use-refresh.ts`).
 - **Status log.** Each status change is stamped with its time.
@@ -54,7 +54,7 @@ Rules I kept to:
 - Yellow means "act here". Hazard tape means exactly one thing: dispatch changed something.
 - The start time is the largest thing on every screen.
 - Every tap target is at least 56 pt tall; the status button is 72 pt.
-- No icon library. Shapes and type do the work, which also keeps the bundle small. The only icons are the system symbols in the native tab bar.
+- No icon library. Shapes and type do the work, which also keeps the bundle small. The only icons are the three in the tab bar: system symbols on iOS, small images elsewhere.
 
 Two themes, chosen in Menu → Appearance (System, Dark or Light) and remembered across restarts. Dark is the default, for early mornings and night runs. Light is warm paper for bright daylight; the split-flap tiles stay dark in both, like a real board. Yellow cannot be read as text on paper, so the palette has two accent tokens: `accent` for fills and `accentText` for text and thin lines.
 
@@ -103,7 +103,7 @@ src/
     (app)/profile.tsx          driver, stats, dispatch contact
     (app)/assignment/[id].tsx  details and status
   components/ui/          Txt, FlapDisplay, HoldButton, HazardStripe, Plate, Button, Tag
-  components/navigation/  AppTabs (native tab bar) and AppTabs.web (glass capsule)
+  components/navigation/  AppTabs (system tab bar on iOS) and FloatingTabs (Android and web)
   components/assignment/  NextUpCard, AssignmentRow, ChangeCard, Itinerary, StatusControl
   data/                duty.json, seed, mocked auth, dispatch scenarios
   lib/                 time and assignment logic (pure), haptics, useNow
