@@ -140,6 +140,8 @@ const useStyles = themed((colors) =>
       left: 0,
       right: 0,
       bottom: 0,
+      // In a browser the app is a phone-width column in the middle of the window; the sheet matches it.
+      ...(Platform.OS === 'web' ? { maxWidth: 480, marginHorizontal: 'auto' } : null),
       gap: space.md,
       paddingHorizontal: space.lg,
       paddingTop: space.md,

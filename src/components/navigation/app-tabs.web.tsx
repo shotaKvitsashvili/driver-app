@@ -1,5 +1,12 @@
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
-import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  View,
+  type ImageSourcePropType,
+  type PressableProps,
+} from 'react-native';
 
 import { useDuty } from '@/store/duty';
 import { themed, useColors } from '@/theme/use-theme';
@@ -9,7 +16,14 @@ import { Txt } from '../ui/txt';
 /**
  * Bottom navigation in the browser. There is no system tab bar on the web, so
  * this draws a floating glass capsule (backdrop blur) to match the native one.
+ * The native bar uses the system's own symbols; here the same three icons are small images.
  */
+const ICONS = {
+  board: require('@/assets/images/tabs/board.png'),
+  updates: require('@/assets/images/tabs/updates.png'),
+  menu: require('@/assets/images/tabs/menu.png'),
+} satisfies Record<string, ImageSourcePropType>;
+
 export default function AppTabs() {
   const styles = useStyles();
   const pending = useDuty((s) => Object.keys(s.pendingChanges).length);
@@ -20,13 +34,13 @@ export default function AppTabs() {
       <TabList asChild>
         <View style={styles.bar}>
           <TabTrigger name="index" href="/" asChild>
-            <TabButton label="Board" />
+            <TabButton label="Board" icon={ICONS.board} />
           </TabTrigger>
           <TabTrigger name="updates" href="/updates" asChild>
-            <TabButton label="Updates" badge={pending} />
+            <TabButton label="Updates" icon={ICONS.updates} badge={pending} />
           </TabTrigger>
           <TabTrigger name="menu" href="/menu" asChild>
-            <TabButton label="Menu" />
+            <TabButton label="Menu" icon={ICONS.menu} />
           </TabTrigger>
         </View>
       </TabList>
@@ -36,11 +50,13 @@ export default function AppTabs() {
 
 interface TabButtonProps extends TabTriggerSlotProps {
   label: string;
+  icon: ImageSourcePropType;
   badge?: number;
 }
 
-function TabButton({ label, badge = 0, isFocused, ...props }: TabButtonProps) {
+function TabButton({ label, icon, badge = 0, isFocused, ...props }: TabButtonProps) {
   const colors = useColors();
+  const tint = isFocused ? colors.accentText : colors.text;
   const styles = useStyles();
   return (
     <Pressable
@@ -49,20 +65,19 @@ function TabButton({ label, badge = 0, isFocused, ...props }: TabButtonProps) {
       accessibilityState={{ selected: isFocused }}
       accessibilityLabel={badge > 0 ? `${label}, ${badge} to review` : label}
       style={[styles.tab, isFocused && styles.tabOn]}>
-      <Txt
-        variant="display"
-        size={20}
-        color={isFocused ? colors.accentText : colors.text}
-        style={styles.label}>
+      <View>
+        <Image source={icon} tintColor={tint} style={styles.icon} />
+        {badge > 0 && (
+          <View style={styles.badge}>
+            <Txt variant="monoBold" size={11} color={colors.onAccent}>
+              {badge}
+            </Txt>
+          </View>
+        )}
+      </View>
+      <Txt variant="label" size={12} color={tint} style={styles.label}>
         {label}
       </Txt>
-      {badge > 0 && (
-        <View style={styles.badge}>
-          <Txt variant="monoBold" size={13} color={colors.onAccent}>
-            {badge}
-          </Txt>
-        </View>
-      )}
     </Pressable>
   );
 }
@@ -89,20 +104,23 @@ const useStyles = themed((colors) =>
     } as object,
     tab: {
       flex: 1,
-      height: 52,
+      height: 56,
       borderRadius: 28,
-      flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 7,
+      gap: 2,
     },
     tabOn: { backgroundColor: colors.glassActive },
-    label: { letterSpacing: 1, userSelect: 'none' },
+    icon: { width: 24, height: 24 },
+    label: { userSelect: 'none' },
     badge: {
-      minWidth: 22,
-      height: 22,
-      borderRadius: 11,
-      paddingHorizontal: 5,
+      position: 'absolute',
+      top: -5,
+      left: 14,
+      minWidth: 18,
+      height: 18,
+      borderRadius: 9,
+      paddingHorizontal: 4,
       backgroundColor: colors.accent,
       alignItems: 'center',
       justifyContent: 'center',
